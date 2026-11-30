@@ -117,7 +117,7 @@ const year = new Date().getFullYear();
 
   .contact-list {
     font-size: var(--contact-text);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -130,6 +130,10 @@ const year = new Date().getFullYear();
   /* Email is the primary contact; set it apart from the social links. */
   .contact-list li:first-child {
     margin-bottom: 0.5em;
+  }
+
+  .contact-list li:first-child .contact-link {
+    font-weight: 600;
   }
 
   .contact-link {
@@ -164,13 +168,17 @@ const year = new Date().getFullYear();
     border-radius: var(--radius-link);
     background: transparent;
     font: inherit;
-    color: var(--color-faded);
+    font-size: var(--caption-text);
+    line-height: 1.4;
+    letter-spacing: normal;
+    min-height: 44px;
+    color: var(--color-muted);
     text-align: start;
     cursor: copy;
   }
 
   .copy-link.is-copied {
-    color: var(--color-accent);
+    color: var(--color-fg);
     cursor: default;
   }
 
@@ -200,9 +208,9 @@ const year = new Date().getFullYear();
   }
 
   .bookend {
-    font-size: var(--footnote-text);
+    font-size: var(--caption-text);
     font-weight: 450;
-    letter-spacing: -0.01em;
+    color: var(--color-muted);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
