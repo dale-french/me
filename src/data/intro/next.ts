@@ -1,5 +1,5 @@
 export const next: readonly string[] = [
-  "AMA.",
+  "My email’s just below.",
   "Let’s chat.",
   "Say hi back.",
   "Drop me a line.",

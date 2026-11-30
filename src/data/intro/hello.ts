@@ -15,5 +15,5 @@ export const hello: readonly string[] = [
   "Hi,^375 again.",
   "Hello there.",
   "Nice to meet you.",
-  "Hey!^500 Seems you found me online.",
+  "Welcome to my little bit of the web.",
 ];
