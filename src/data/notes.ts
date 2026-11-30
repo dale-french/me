@@ -3,13 +3,13 @@
  * time the bookend leaves the viewport. Inline `<em>` is preserved.
  */
 export const footerNotes: readonly string[] = [
-  "And so they say.",
+  "That’s the whole website.",
   "Such is life.",
   "And yet here we are.",
   "Same same, <em>but different</em>.",
   "Work in <em>progress</em>.",
-  "Shipping something.",
-  "More to come.",
+  "Dark mode was a courtesy.",
+  "Thanks for reading the small print.",
   "Be right back.",
   "Probably building.",
   "Make it good.",
@@ -20,7 +20,7 @@ export const footerNotes: readonly string[] = [
   "Small things, often.",
   "Slowly, then suddenly.",
   "<em>Patience</em> compounds.",
-  "Quietly building.",
+  "Probably nudging something a pixel to the left.",
   "Heads down.",
   "Worth doing well.",
   "<em>Care</em>, applied.",

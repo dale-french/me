@@ -1,5 +1,5 @@
 export const live: readonly string[] = [
-  "I’m based in Amsterdam.",
+  "South African. At home in Amsterdam.",
   "I live in Amsterdam.",
   "I’m from South Africa.",
   "I was born in Pretoria, South Africa.",
