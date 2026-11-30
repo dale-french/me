@@ -10,7 +10,7 @@
   --color-bg: #ffffff;
   --color-accent: #ff4400;
   --color-faded: rgb(0 0 0 / 0.2);
-  --color-muted: rgb(0 0 0 / 0.55);
+  --color-muted: #656565;
   --color-surface-faded: rgb(255 255 255 / 0.2);
 
   --radius-link: 0.4rem;
@@ -34,7 +34,7 @@
     --color-fg: light-dark(#000000, #ffffff);
     --color-bg: light-dark(#ffffff, #111111);
     --color-faded: light-dark(rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.2));
-    --color-muted: light-dark(rgb(0 0 0 / 0.55), rgb(255 255 255 / 0.55));
+    --color-muted: light-dark(#656565, #aaaaaa);
     --color-surface-faded: light-dark(rgb(255 255 255 / 0.2), rgb(0 0 0 / 0.2));
   }
 }
