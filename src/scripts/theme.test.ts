@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { resolveCurrentTheme, resolveToggle } from "./theme";
+import { resolveCurrentTheme, resolveThemeOverride } from "./theme";
 
 describe("resolveCurrentTheme", () => {
   it("honours a valid override regardless of the system", () => {
@@ -19,26 +19,14 @@ describe("resolveCurrentTheme", () => {
   });
 });
 
-describe("resolveToggle", () => {
-  it("stores an override when flipping away from the system theme", () => {
-    expect(resolveToggle("light", "light")).toEqual({
-      next: "dark",
-      stored: "dark",
-    });
-    expect(resolveToggle("dark", "dark")).toEqual({
-      next: "light",
-      stored: "light",
-    });
+describe("resolveThemeOverride", () => {
+  it("stores the selected theme when it differs from the system", () => {
+    expect(resolveThemeOverride("dark", "light")).toBe("dark");
+    expect(resolveThemeOverride("light", "dark")).toBe("light");
   });
 
-  it("clears the override when flipping back to the system theme", () => {
-    expect(resolveToggle("dark", "light")).toEqual({
-      next: "light",
-      stored: null,
-    });
-    expect(resolveToggle("light", "dark")).toEqual({
-      next: "dark",
-      stored: null,
-    });
+  it("returns to following the system when that theme is selected", () => {
+    expect(resolveThemeOverride("light", "light")).toBeNull();
+    expect(resolveThemeOverride("dark", "dark")).toBeNull();
   });
 });

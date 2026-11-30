@@ -17,42 +17,31 @@ export function resolveCurrentTheme(
   return systemDark ? "dark" : "light";
 }
 
-/**
- * The state after a toggle press: always flip the visible theme, but only
- * store an override while it disagrees with the system. Flipping back to
- * the system's choice returns to following it, so a later OS switch isn't
- * pinned to a stale preference.
- */
-export function resolveToggle(
-  current: Theme,
+export function resolveThemeOverride(
+  selected: Theme,
   system: Theme,
-): { next: Theme; stored: Theme | null } {
-  const next: Theme = current === "dark" ? "light" : "dark";
-  return { next, stored: next === system ? null : next };
+): Theme | null {
+  return selected === system ? null : selected;
 }
 
-/**
- * Wires the theme toggle. Colors and the bulb icon track the theme via CSS
- * (`color-scheme` + `light-dark()`); this only maintains the override in
- * localStorage / `data-theme`, the theme-color metas, and `aria-pressed`
- * (pressed = dark active).
- */
-export function mountThemeToggle(button: HTMLButtonElement): void {
+export function mountThemeToggle(fieldset: HTMLFieldSetElement): void {
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const choices = fieldset.querySelectorAll<HTMLInputElement>("input");
 
-  const currentTheme = () =>
-    resolveCurrentTheme(
+  const syncSelection = () => {
+    const current = resolveCurrentTheme(
       document.documentElement.dataset.theme ?? null,
       systemDark.matches,
     );
-
-  const syncPressed = () => {
-    button.setAttribute("aria-pressed", String(currentTheme() === "dark"));
+    for (const choice of choices) choice.checked = choice.value === current;
   };
 
-  button.addEventListener("click", () => {
+  fieldset.addEventListener("change", (event) => {
+    if (!(event.target instanceof HTMLInputElement)) return;
+    const selected = event.target.value;
+    if (selected !== "dark" && selected !== "light") return;
     const system: Theme = systemDark.matches ? "dark" : "light";
-    const { stored } = resolveToggle(currentTheme(), system);
+    const stored = resolveThemeOverride(selected, system);
 
     if (stored) {
       document.documentElement.dataset.theme = stored;
@@ -81,13 +70,9 @@ export function mountThemeToggle(button: HTMLButtonElement): void {
             ? THEME_COLORS.dark
             : THEME_COLORS.light;
       });
-
-    syncPressed();
   });
 
-  // When following the system, an OS-level switch flips the CSS on its own;
-  // only the ARIA state needs a nudge.
-  systemDark.addEventListener("change", syncPressed);
-
-  syncPressed();
+  systemDark.addEventListener("change", syncSelection);
+  syncSelection();
+  fieldset.disabled = false;
 }
